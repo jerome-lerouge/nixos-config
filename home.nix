@@ -43,9 +43,9 @@
 
     # Developpement
     #elixir_1_18
-    elixir
+    beamPackages.elixir # `elixir` seul est déprécié au profit de beamPackages
     elixir-ls
-    erlang
+    beamPackages.erlang # idem pour `erlang`
 
     # Claude Code
     # claude-code

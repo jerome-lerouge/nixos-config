@@ -27,7 +27,7 @@
         home-manager.users.jerome = {
           imports = [
             ../home.nix
-            inputs.nvf.homeManagerModules.default
+            inputs.nvf.homeModules.default
           ];
         };
       }
