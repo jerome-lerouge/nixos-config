@@ -10,9 +10,7 @@
       "networkmanager"
       "wheel"
     ];
+    # Shell de connexion : nécessite modules/nixos/fish.nix (vérifié par NixOS).
     shell = pkgs.fish;
-    # Temporaire : fish n'est pas encore activé au niveau système
-    # (prévu dans modules/nixos/fish.nix, commit suivant).
-    ignoreShellProgramCheck = true;
   };
 }

@@ -16,6 +16,7 @@
     # Modules système de cette machine
     ../../modules/nixos/base.nix
     ../../modules/nixos/users.nix
+    ../../modules/nixos/fish.nix
     ../../modules/nixos/gnome.nix
     ../../modules/nixos/audio.nix
     ../../modules/nixos/gaming.nix
