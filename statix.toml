@@ -1,0 +1,7 @@
+# Configuration de statix (linter Nix), lue par `statix check` et par le hook pre-commit.
+# Règles désactivées : voir la justification à côté de chacune.
+disabled = [
+  # Préférence de style : on garde les clés à plat (`services.a = …; services.b = …;`),
+  # plus lisibles et commentables ligne à ligne, comme dans la documentation NixOS.
+  "repeated_keys",
+]

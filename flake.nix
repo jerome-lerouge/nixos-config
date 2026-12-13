@@ -13,6 +13,12 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
+    # git-hooks.nix : hooks pre-commit (nixfmt, statix, deadnix) déclarés en Nix
+    git-hooks-nix = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Home Manager, used for managing user configuration
     # Documentation for unstable https://nix-community.github.io/home-manager/index.xhtml#sec-flakes-nixos-module
     home-manager = {
@@ -37,6 +43,8 @@
       imports = [
         ./hosts # déclare flake.nixosConfigurations.*
         ./parts/devshell.nix # devShells.<système>.default (nix develop)
+        inputs.git-hooks-nix.flakeModule # fournit les options perSystem.pre-commit.*
+        ./parts/git-hooks.nix # active nixfmt, statix, deadnix
       ];
     };
 }
