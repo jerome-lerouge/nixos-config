@@ -1,8 +1,8 @@
 {
-  config,
   pkgs,
   ...
-}: {
+}:
+{
   # Username and home directory
   home.username = "jerome";
   home.homeDirectory = "/home/jerome";
@@ -181,7 +181,7 @@
           format.enable = true;
           lsp.enable = true;
           # lsp.package = pkgs.elixir-ls;
-          lsp.servers = ["elixir-ls"];
+          lsp.servers = [ "elixir-ls" ];
           treesitter.enable = true;
         };
 
@@ -240,14 +240,14 @@
   # Configure Gnome
   dconf.settings = {
     "org/gnome/desktop/wm/keybindings" = {
-      switch-to-workspace-1 = ["<Super>1"];
-      switch-to-workspace-2 = ["<Super>2"];
-      switch-to-workspace-3 = ["<Super>3"];
-      switch-to-workspace-4 = ["<Super>4"];
-      switch-to-workspace-left = ["<Super>J"];
-      switch-to-workspace-right = ["<Super>K"];
-      close = ["<Super>Q"];
-      toggle-fullscreen = ["<super>F"];
+      switch-to-workspace-1 = [ "<Super>1" ];
+      switch-to-workspace-2 = [ "<Super>2" ];
+      switch-to-workspace-3 = [ "<Super>3" ];
+      switch-to-workspace-4 = [ "<Super>4" ];
+      switch-to-workspace-left = [ "<Super>J" ];
+      switch-to-workspace-right = [ "<Super>K" ];
+      close = [ "<Super>Q" ];
+      toggle-fullscreen = [ "<super>F" ];
     };
     "org/gnome/shell" = {
       favorite-apps = [
@@ -261,7 +261,7 @@
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/"
       ];
-      search = ["<super>S"];
+      search = [ "<super>S" ];
     };
     "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
       name = "Ghostty";

@@ -12,5 +12,8 @@ secrets/
 *.age
 *.pem
 
+# Généré par git-hooks.nix (nix develop)
+/.pre-commit-config.yaml
+
 # Notes privées (dépôt public : ne jamais publier)
 docs/HANDOFF-nixos-config.md

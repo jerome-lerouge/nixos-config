@@ -1,6 +1,6 @@
-{ config, pkgs, ...}:
+{ pkgs, ... }:
 
-{ 
+{
   home.packages = with pkgs; [
     fish
   ];
@@ -11,5 +11,5 @@
     shellAliases = {
       "lla" = "eza -lah --no-quotes --time-style long-iso";
     };
- };
+  };
 }
