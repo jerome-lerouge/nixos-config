@@ -11,6 +11,9 @@
       # Configuration existante (sera découpée à l'itération 1)
       ../configuration.nix
 
+      # Surcharges pour la VM de test (sans effet sur le système réel)
+      ../profiles/vm.nix
+
       # MacBook Pro 12,1 (2015) : https://github.com/NixOS/nixos-hardware/blob/master/flake.nix
       inputs.nixos-hardware.nixosModules.apple-macbook-pro-12-1
 

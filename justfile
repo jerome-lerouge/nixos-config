@@ -22,6 +22,11 @@ diff: build
 switch: diff
     nixos-rebuild switch --flake .#{{host}} --sudo
 
+# Construit et démarre la VM de test de la machine (profiles/vm.nix ; disque ./<host>.qcow2)
+vm:
+    nix build .#nixosConfigurations.{{host}}.config.system.build.vm --out-link result-vm
+    ./result-vm/bin/run-{{host}}-vm
+
 # Vérifie la flake (évaluation de toutes les sorties, puis formatage et tests à venir)
 check:
     nix flake check

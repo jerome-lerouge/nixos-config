@@ -7,6 +7,9 @@
 result
 result-*
 
+# Image disque de la VM de test (just vm)
+*.qcow2
+
 # Secrets
 secrets/
 *.age
