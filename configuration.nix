@@ -129,16 +129,6 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  ## Test de gestion du bug OpenLDAP du 27/04/26
-  #nixpkgs.overlays = [
-  #  # Disable openldap tests on i686 to fix build (https://github.com/NixOS/nixpkgs/issues/513245)
-  #  (_final: prev: {
-  #    openldap = prev.openldap.overrideAttrs {
-  #      doCheck = !prev.stdenv.hostPlatform.isi686;
-  #    };
-  #  })
-  #];
-
   # Test de correction du bug patool
   # Source : https://github.com/NixOS/nixpkgs/pull/540742
   nixpkgs.overlays = [
@@ -160,9 +150,6 @@
       );
     })
   ];
-
-  # Test l'importation # overlays/claude-cdesktop.nix
-  #overlays = [(import ./overlays/claude-code.nix)];
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
