@@ -66,6 +66,9 @@
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
+  # Un seul agent SSH : celui d'OpenSSH, géré par Home Manager (home.nix).
+  # L'agent GNOME (gcr), activé implicitement par GNOME, est désactivé.
+  services.gnome.gcr-ssh-agent.enable = false;
 
   # Configure keymap in X11
   services.xserver.xkb = {

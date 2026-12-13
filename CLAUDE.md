@@ -86,5 +86,5 @@ Parc visé : 5 postes NixOS (portables et fixes, GPU Intel, AMD et Nvidia), sans
 
 ## Particularités de l'environnement (temporaires)
 
-- Deux agents SSH coexistent : celui de Home Manager (`/run/user/1000/ssh-agent`) et celui de GNOME (`/run/user/1000/gcr/ssh`). La clé GitHub est chargée dans celui de GNOME. Pour `git fetch` et `git push`, préfixer la commande par `SSH_AUTH_SOCK=/run/user/1000/gcr/ssh`. Ce point sera corrigé à l'itération 1.
 - Tag de référence de l'ancienne config : `pre-iter-000`.
+- Un seul agent SSH : celui d'OpenSSH, géré par Home Manager (`$XDG_RUNTIME_DIR/ssh-agent`). L'agent GNOME (gcr) est désactivé. La clé GitHub est chargée à la première utilisation (`AddKeysToAgent yes`) : si `ssh-add -l` est vide, l'utilisateur doit d'abord lancer une commande SSH dans son propre terminal pour saisir la phrase de passe.
