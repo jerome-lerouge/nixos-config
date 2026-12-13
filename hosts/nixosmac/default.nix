@@ -20,6 +20,10 @@
     ../../modules/nixos/gnome.nix
     ../../modules/nixos/audio.nix
     ../../modules/nixos/gaming.nix
+    ../../modules/nixos/home-manager.nix
+
+    # Modules Home Manager de cette machine
+    ./home.nix
   ];
 
   networking.hostName = "nixosmac";

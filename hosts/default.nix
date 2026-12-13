@@ -8,30 +8,15 @@
     system = "x86_64-linux";
 
     # Rend les inputs de la flake accessibles aux modules NixOS (argument `inputs`),
-    # par ex. pour importer nixos-hardware depuis hosts/nixosmac/default.nix.
+    # par ex. pour importer nixos-hardware ou home-manager depuis les modules.
     specialArgs = { inherit inputs; };
 
     modules = [
-      # Machine : spécificités et liste de ses modules
+      # Machine : spécificités et liste de ses modules (système et Home Manager)
       ./nixosmac
 
       # Surcharges pour la VM de test (sans effet sur le système réel)
       ../profiles/vm.nix
-
-      # home-manager comme module NixOS : appliqué par `nixos-rebuild switch`
-      inputs.home-manager.nixosModules.home-manager
-      {
-        home-manager.useGlobalPkgs = true;
-        home-manager.useUserPackages = true;
-        home-manager.backupFileExtension = "backup";
-
-        home-manager.users.jerome = {
-          imports = [
-            ../home.nix
-            inputs.nvf.homeModules.default
-          ];
-        };
-      }
     ];
   };
 }
