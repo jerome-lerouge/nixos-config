@@ -44,6 +44,9 @@ branche iter-NNN-titre → nix flake check → test en VM → PR → merge + tag
 
 - **Rien n'atteint une machine réelle sans être passé par la VM.**
 - Toujours lancer `nix flake check` avant un commit, et ne pas commiter si la commande échoue.
+- Passer par les recettes du `justfile` (`just build`, `just diff`, `just switch`, `just check`), disponibles dans le devShell (`nix develop`).
+- **Ne jamais lancer `sudo nixos-rebuild`** depuis le dépôt : Nix et git tourneraient en root et créeraient dans `.git` des fichiers appartenant à root. Utiliser `nixos-rebuild … --sudo` (c'est ce que fait `just switch`).
+- Une flake ne voit que les fichiers suivis par git : faire `git add` sur tout nouveau fichier avant `nix build` ou `nix flake check`.
 - Formater avec `nixfmt`, puis vérifier avec `statix` et `deadnix` (hooks pre-commit via git-hooks.nix, en place à partir de l'itération 0).
 - Avant un déploiement, montrer ce qui change avec `nvd diff` (paquets) et, si besoin, `nix-diff` (raison du changement).
 - Pour les tests, utiliser `runNixOSTest`, car `nixosTest` est déprécié.
@@ -58,6 +61,7 @@ branche iter-NNN-titre → nix flake check → test en VM → PR → merge + tag
 
 ```
 flake.nix / flake.lock  point d'entrée, assemblé avec flake-parts
+parts/                  modules flake-parts (devshell, checks…)
 hosts/<machine>/        default.nix, hardware.nix, disko.nix
 modules/nixos/          modules système réutilisables (base, bureau, gaming…)
 modules/nixos/hardware/ modules matériel partagés (gpu-amd, gpu-nvidia, laptop…)

@@ -36,6 +36,7 @@
       # Imports explicites : chaque fichier est un module flake-parts
       imports = [
         ./hosts # déclare flake.nixosConfigurations.*
+        ./parts/devshell.nix # devShells.<système>.default (nix develop)
       ];
     };
 }

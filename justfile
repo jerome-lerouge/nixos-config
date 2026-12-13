@@ -1,0 +1,27 @@
+# Swarm PCs — commandes du dépôt.
+# `just` affiche la liste ; `just <recette>` la lance.
+# Outils fournis par le devShell : entrer d'abord avec `nix develop`.
+
+# Machine visée : par défaut celle sur laquelle on tape la commande.
+# Autre machine : `just build host=<nom>`.
+host := `hostname`
+
+# Liste les recettes disponibles
+default:
+    @just --list
+
+# Construit le système sans l'activer (lien ./result, rien ne change sur la machine)
+build:
+    nix build .#nixosConfigurations.{{host}}.config.system.build.toplevel
+
+# Affiche les paquets qui changeraient par rapport au système en marche
+diff: build
+    nvd diff /run/current-system ./result
+
+# Applique la configuration : diff d'abord, puis activation (sudo seulement pour l'activation)
+switch: diff
+    nixos-rebuild switch --flake .#{{host}} --sudo
+
+# Vérifie la flake (évaluation de toutes les sorties, puis formatage et tests à venir)
+check:
+    nix flake check
