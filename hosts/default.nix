@@ -7,15 +7,16 @@
   flake.nixosConfigurations.nixosmac = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
 
+    # Rend les inputs de la flake accessibles aux modules NixOS (argument `inputs`),
+    # par ex. pour importer nixos-hardware depuis hosts/nixosmac/default.nix.
+    specialArgs = { inherit inputs; };
+
     modules = [
-      # Configuration existante (sera découpée à l'itération 1)
-      ../configuration.nix
+      # Machine : spécificités et liste de ses modules
+      ./nixosmac
 
       # Surcharges pour la VM de test (sans effet sur le système réel)
       ../profiles/vm.nix
-
-      # MacBook Pro 12,1 (2015) : https://github.com/NixOS/nixos-hardware/blob/master/flake.nix
-      inputs.nixos-hardware.nixosModules.apple-macbook-pro-12-1
 
       # home-manager comme module NixOS : appliqué par `nixos-rebuild switch`
       inputs.home-manager.nixosModules.home-manager

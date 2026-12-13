@@ -7,9 +7,15 @@
   perSystem = {
     pre-commit.settings.hooks = {
       nixfmt.enable = true; # formatage officiel du code Nix
-      statix.enable = true; # mauvaises pratiques Nix
+      statix = {
+        enable = true; # mauvaises pratiques Nix
+        # Fichiers générés par nixos-generate-config : non édités à la main,
+        # ils doivent pouvoir être régénérés tels quels sans bloquer le commit.
+        excludes = [ "hardware-configuration\\.nix$" ];
+      };
       deadnix = {
         enable = true; # code Nix inutilisé
+        excludes = [ "hardware-configuration\\.nix$" ]; # idem statix
         # Ignore les arguments positionnels inutilisés (ex. `final: prev:` des overlays,
         # signature imposée par convention) ; les noms d'arguments de module
         # (`{ config, lib, ... }`) restent vérifiés.

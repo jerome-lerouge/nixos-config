@@ -1,0 +1,25 @@
+# Machine nixosmac : MacBook Pro 12,1 (début 2015), Intel, sans puce T2.
+#
+# Ce fichier ne contient que ce qui est propre à cette machine
+# et la liste explicite des modules qu'elle utilise.
+{ inputs, ... }:
+{
+  imports = [
+    # Généré par nixos-generate-config : ne pas éditer à la main,
+    # le régénérer si besoin (voir CLAUDE.md).
+    ./hardware-configuration.nix
+
+    # Profil communautaire du modèle (gouverneur CPU, contournement Wi-Fi au réveil…)
+    # https://github.com/NixOS/nixos-hardware/tree/master/apple/macbook-pro/12-1
+    inputs.nixos-hardware.nixosModules.apple-macbook-pro-12-1
+
+    # Configuration existante, à découper en modules (itération 1, étape 4)
+    ../../configuration.nix
+  ];
+
+  networking.hostName = "nixosmac";
+
+  # Version de NixOS de la PREMIÈRE installation de cette machine : ne pas modifier
+  # lors des mises à jour (elle fixe des choix de format de données persistantes).
+  system.stateVersion = "24.11";
+}

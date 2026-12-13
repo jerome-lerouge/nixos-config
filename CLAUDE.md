@@ -62,7 +62,7 @@ branche iter-NNN-titre → nix flake check → test en VM → PR → merge + tag
 ```
 flake.nix / flake.lock  point d'entrée, assemblé avec flake-parts
 parts/                  modules flake-parts (devshell, checks…)
-hosts/<machine>/        default.nix, hardware.nix, disko.nix
+hosts/<machine>/        default.nix, hardware-configuration.nix (généré), disko.nix
 modules/nixos/          modules système réutilisables (base, bureau, gaming…)
 modules/nixos/hardware/ modules matériel partagés (gpu-amd, gpu-nvidia, laptop…)
 modules/home/           modules home-manager réutilisables
@@ -78,6 +78,8 @@ Choix structurants (voir `docs/adr/`) :
 
 - une flake unique assemblée avec **flake-parts**, et une architecture classique (par machine et par type de module) plutôt que le pattern dendritique : on privilégie des imports **explicites**, plus faciles à lire et à comprendre ;
 - chaque `hosts/<machine>/default.nix` liste explicitement les modules qu'il importe, sans import automatique ;
+- `hosts/<machine>/hardware-configuration.nix` est **généré** par `nixos-generate-config` (avec `--no-filesystems` quand la machine utilise disko) : ne pas l'éditer à la main, mettre toute personnalisation dans `default.nix` ou un module. Il est exclu de statix et deadnix pour pouvoir être régénéré tel quel ;
+- nixos-hardware est un input (profils matériels communautaires, en lecture seule) : on importe ses modules, on ne les modifie pas ;
 - home-manager intégré comme module NixOS ;
 - disko pour les disques. Sur une machine en dual boot, disko ne gère que le disque NixOS et ne touche jamais le disque Windows ;
 - sops-nix pour les secrets.
