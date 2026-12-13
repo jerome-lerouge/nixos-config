@@ -1,11 +1,6 @@
 # Neovim configuré avec nvf (module fourni par modules/nixos/home-manager.nix).
 # Exemple de référence : https://github.com/NotAShelf/nvf/blob/main/configuration.nix
 {
-  # Variable pour le plugin avante (désactivé) : à retirer (commit suivant).
-  home.sessionVariables = {
-    AVANTE_GEMINI_API_KEY = "";
-  };
-
   programs.nvf = {
     enable = true;
     defaultEditor = true;

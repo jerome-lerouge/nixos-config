@@ -6,7 +6,4 @@
     gimp
     cliamp # remplace qbz (Qobuz), qui n'est plus disponible
   ];
-
-  # À retirer (commit suivant) : désactivé, sans effet.
-  programs.qutebrowser.enable = false;
 }
