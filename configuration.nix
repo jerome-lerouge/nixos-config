@@ -14,6 +14,8 @@
 
   # Enable the Flakes feature
   nix.settings.experimental-features = ["nix-command" "flakes"];
+
+  # Configure garbage collector
   nix.gc = {
     automatic = true;
     dates = "weekly";
@@ -113,7 +115,7 @@
   # Enable Steam.
   # Disable until correction of package python3.14-patool
   programs.steam = {
-    enable = false;
+    enable = true;
   };
 
   # Allow unfree packages

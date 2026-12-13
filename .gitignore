@@ -1,13 +1,16 @@
-  # Fichiers de sauvegarde
-  *.old
-  *.bak
-  *.exemple
+# Fichiers de sauvegarde
+*.old
+*.bak
+*.exemple
 
-  # Résultats de build Nix
-  result
-  result-*
+# Résultats de build Nix
+result
+result-*
 
-  # Secrets
-  secrets/
-  *.age
-  *.pem
+# Secrets
+secrets/
+*.age
+*.pem
+
+# Notes privées (dépôt public : ne jamais publier)
+docs/HANDOFF-nixos-config.md
