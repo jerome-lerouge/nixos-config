@@ -13,8 +13,12 @@
     # https://github.com/NixOS/nixos-hardware/tree/master/apple/macbook-pro/12-1
     inputs.nixos-hardware.nixosModules.apple-macbook-pro-12-1
 
-    # Configuration existante, à découper en modules (itération 1, étape 4)
-    ../../configuration.nix
+    # Modules système de cette machine
+    ../../modules/nixos/base.nix
+    ../../modules/nixos/users.nix
+    ../../modules/nixos/gnome.nix
+    ../../modules/nixos/audio.nix
+    ../../modules/nixos/gaming.nix
   ];
 
   networking.hostName = "nixosmac";
