@@ -56,6 +56,7 @@ branche iter-NNN-titre → nix flake check → test en VM → PR → merge + tag
 
 - Une page par itération : `docs/iterations/NNN-titre.md`. Elle reprend l'objectif, les changements (git log), le `nvd diff`, les tests passés, les problèmes rencontrés et les questions ouvertes. Elle sert aussi de note de release du tag `iter-NNN`.
 - Chaque décision d'architecture fait l'objet d'un ADR : `docs/adr/NNNN-titre.md` (contexte, décision, conséquences).
+- Le `README.md` est la porte d'entrée du dépôt. À chaque fin d'étape ou d'itération, mettre à jour son **tableau d'avancement** ; le compléter aussi dès qu'une commande `just`, un dossier ou une procédure change.
 
 ## Architecture cible
 
