@@ -7,8 +7,9 @@
 result
 result-*
 
-# Image disque de la VM de test (just vm)
+# Disque et mémoire UEFI des VM de test (just vm, just vm-disko)
 *.qcow2
+*-efi-vars.fd
 
 # Secrets
 secrets/

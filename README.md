@@ -24,9 +24,14 @@ Gérer de façon déclarative et reproductible un parc de **5 postes** : portabl
 | 003+ — Autres postes | les 4 autres machines, modules matériel partagés | ⏳ |
 | — CI | GitHub Actions : build, tests, diff commenté dans les PR | ⏳ |
 
-**Détail de l'itération 001** : agent SSH unique ✅ · VM de test ✅ · avertissements ✅ · code mort ✅ · découpage en modules ✅ · `disko.nix` testé en VM ⏳ · sauvegarde ⏳ · réinstallation ⏳
+**Détail de l'itération 001** : agent SSH unique ✅ · VM de test ✅ · avertissements ✅ · code mort ✅ · découpage en modules ✅ · `disko.nix` testé en VM ✅ · sauvegarde ⏳ · réinstallation ⏳
 
-Machines configurées : **`nixosmac`** (MacBook Pro 12,1 de 2015, Intel).
+Machines configurées : **`nixosmac`** (MacBook Pro 12,1 de 2015, Intel). Jusqu'à sa réinstallation, il a deux sorties :
+
+| Sortie | Disque décrit | Usage |
+|---|---|---|
+| `nixosmac` | disque **actuel** (ext4) | `just switch` au quotidien |
+| `nixosmac-disko` | **futur** disque : LUKS + LVM (swap 20 Go pour l'hibernation) + btrfs | `just vm-disko` et installation uniquement. ⚠️ Ne jamais l'activer sur le Mac avant le repartitionnement |
 
 ## Démarrage rapide
 
@@ -48,6 +53,7 @@ Toutes les commandes se lancent **dans le devShell** (`nix develop`). Par défau
 | `just build` | Construit le système, sans l'activer (lien `./result`) | Non |
 | `just diff` | Construit, puis affiche les paquets qui changeraient (`nvd`) | Non |
 | `just vm` | Construit et démarre la **VM de test** de la machine (utilisateur `jerome`, mot de passe factice `vm`) | Non |
+| `just vm-disko` | Démarre la VM sur un disque virtuel **partitionné par disko** (phrase LUKS factice `disko`, puis `jerome` / `vm`). Disque temporaire, recréé à chaque lancement | Non |
 | `just check` | `nix flake check` : évaluation de toutes les sorties et hooks (nixfmt, statix, deadnix) | Non |
 | `just switch` | Affiche le diff, **puis active** la configuration (`nixos-rebuild switch --sudo`) | **Oui** |
 
@@ -65,7 +71,7 @@ En cas de problème : `sudo nixos-rebuild switch --rollback`, ou choisir la gén
 
 ### Installer une nouvelle machine
 
-Procédure en cours d'écriture (itération 001, étapes disko et réinstallation). Elle reposera sur **disko** pour partitionner le disque (LUKS + btrfs), après une sauvegarde selon le [runbook](docs/runbooks/sauvegarde-avant-reinstallation.md).
+Procédure en cours d'écriture (itération 001, étape réinstallation). Elle reposera sur **disko** pour partitionner le disque (LUKS + LVM + btrfs, voir `hosts/nixosmac/disko.nix`, testé avec `just vm-disko`), après une sauvegarde selon le [runbook](docs/runbooks/sauvegarde-avant-reinstallation.md).
 
 ## Organisation du dépôt
 
@@ -75,12 +81,14 @@ parts/                   modules flake-parts : devShell, hooks pre-commit
 hosts/
   default.nix            déclare les machines (nixosConfigurations)
   nixosmac/              une machine : default.nix (spécificités + liste des modules),
-                         home.nix (modules Home Manager), hardware-configuration.nix (généré)
+                         home.nix (modules Home Manager), hardware-configuration*.nix (générés),
+                         disko.nix (partitionnement du futur disque)
 modules/
   nixos/                 modules système : base, users, fish, gnome, audio, gaming, home-manager
   home/                  modules Home Manager : base, cli, fish, ghostty, git, ssh, neovim,
                          dev-elixir, gnome, claude-code, apps
 profiles/vm.nix          réglages propres à la VM de test (sans effet sur les vraies machines)
+profiles/vm-disko.nix    réglages propres à la VM disko
 docs/
   iterations/            une page par itération (note de release)
   adr/                   décisions d'architecture

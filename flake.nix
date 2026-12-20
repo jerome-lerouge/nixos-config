@@ -13,6 +13,15 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
+    # disko : partitionnement déclaratif des disques (installation des machines)
+    # Branche principale et non `/latest` : la dernière version publiée (v1.13.0) ne
+    # construit pas vmWithDisko avec le nixpkgs actuel (issue disko #1298, corrigée par
+    # la PR #1301 du 2026-10-20). Revenir à `/latest` dès qu'une version plus récente existe.
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # git-hooks.nix : hooks pre-commit (nixfmt, statix, deadnix) déclarés en Nix
     git-hooks-nix = {
       url = "github:cachix/git-hooks.nix";

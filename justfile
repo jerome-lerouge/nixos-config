@@ -27,6 +27,12 @@ vm:
     nix build .#nixosConfigurations.{{host}}.config.system.build.vm --out-link result-vm
     ./result-vm/bin/run-{{host}}-vm
 
+# Construit et démarre la VM sur un disque virtuel partitionné par disko (sortie <host>-disko).
+# Phrase LUKS au démarrage : « disko » (factice). Disque virtuel temporaire, recréé à chaque lancement.
+vm-disko:
+    nix build .#nixosConfigurations.{{host}}-disko.config.system.build.vmWithDisko --out-link result-vm-disko
+    ./result-vm-disko/bin/disko-vm
+
 # Vérifie la flake (évaluation de toutes les sorties, puis formatage et tests à venir)
 check:
     nix flake check

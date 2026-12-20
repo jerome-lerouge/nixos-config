@@ -4,11 +4,9 @@
 # et la liste explicite des modules qu'elle utilise.
 { inputs, ... }:
 {
+  # La description du matériel et du disque n'est PAS importée ici : elle dépend
+  # de la sortie (disque actuel ou futur disque disko), voir hosts/default.nix.
   imports = [
-    # Généré par nixos-generate-config : ne pas éditer à la main,
-    # le régénérer si besoin (voir CLAUDE.md).
-    ./hardware-configuration.nix
-
     # Profil communautaire du modèle (gouverneur CPU, contournement Wi-Fi au réveil…)
     # https://github.com/NixOS/nixos-hardware/tree/master/apple/macbook-pro/12-1
     inputs.nixos-hardware.nixosModules.apple-macbook-pro-12-1

@@ -90,4 +90,7 @@ Parc visé : 5 postes NixOS (portables et fixes, GPU Intel, AMD et Nvidia), sans
 ## Particularités de l'environnement (temporaires)
 
 - Tag de référence de l'ancienne config : `pre-iter-000`.
+- **Deux sorties pour le MacBook Pro jusqu'à sa réinstallation** : `nixosmac` décrit le disque ACTUEL (utilisée par `just switch`), `nixosmac-disko` le FUTUR disque (LUKS + LVM + btrfs). **Ne jamais activer `nixosmac-disko` sur le Mac** (`switch`, `boot`, `test`) avant le repartitionnement : la machine ne démarrerait plus. Elle sert uniquement à `just vm-disko` et à l'installation. Après la réinstallation, elle deviendra `nixosmac`.
+- Toute option `fileSystems` qui doit aussi valoir dans la VM disko (ex. `neededForBoot`) se déclare aussi dans `profiles/vm-disko.nix` : la VM régénère ses montages à partir de la seule description disko.
+- L'input disko suit sa branche principale (la version publiée v1.13.0 ne construit pas `vmWithDisko` avec le nixpkgs actuel) : revenir à `/latest` dès qu'une version postérieure au 2026-10-20 est publiée.
 - Un seul agent SSH : celui d'OpenSSH, géré par Home Manager (`$XDG_RUNTIME_DIR/ssh-agent`). L'agent GNOME (gcr) est désactivé. La clé GitHub est chargée à la première utilisation (`AddKeysToAgent yes`) : si `ssh-add -l` est vide, l'utilisateur doit d'abord lancer une commande SSH dans son propre terminal pour saisir la phrase de passe.

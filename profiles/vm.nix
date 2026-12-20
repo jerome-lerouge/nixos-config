@@ -6,8 +6,13 @@
 #
 # Limites : la VM valide la logique de la configuration, pas le matériel
 # (Wi-Fi, GPU, capteurs… ne sont pas émulés).
+{ lib, ... }:
 {
   virtualisation.vmVariant = {
+    # Contrôle des ventilateurs du MacBook (nixos-hardware) : sans matériel Apple
+    # dans la VM, le service échoue et masque les vraies erreurs.
+    services.mbpfan.enable = lib.mkForce false;
+
     virtualisation = {
       memorySize = 4096; # Mio : GNOME a besoin de plusieurs Go
       cores = 2;
