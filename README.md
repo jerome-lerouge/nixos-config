@@ -71,7 +71,7 @@ En cas de problème : `sudo nixos-rebuild switch --rollback`, ou choisir la gén
 
 ### Installer une nouvelle machine
 
-Procédure en cours d'écriture (itération 001, étape réinstallation). Elle reposera sur **disko** pour partitionner le disque (LUKS + LVM + btrfs, voir `hosts/nixosmac/disko.nix`, testé avec `just vm-disko`), après une sauvegarde selon le [runbook](docs/runbooks/sauvegarde-avant-reinstallation.md).
+Procédure pas à pas : [runbook de réinstallation](docs/runbooks/reinstallation-nixosmac.md) (rédigé pour le MacBook Pro, pas encore exécuté). Elle repose sur **disko** pour partitionner le disque (LUKS + LVM + btrfs, voir `hosts/nixosmac/disko.nix`, testé avec `just vm-disko`), après une sauvegarde selon le [runbook de sauvegarde](docs/runbooks/sauvegarde-avant-reinstallation.md).
 
 ## Organisation du dépôt
 

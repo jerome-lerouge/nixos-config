@@ -20,6 +20,11 @@
   # sous-volume racine, où le montage de /home les masque ensuite.
   fileSystems."/home".neededForBoot = true;
 
+  # Clavier à la demande de la phrase LUKS : l'initrd systemd applique déjà
+  # console.keyMap ("fr", modules/nixos/base.nix) via systemd-vconsole-setup.
+  # La phrase doit donc être saisie EN FRANÇAIS aussi lors du formatage
+  # (installeur passé en français : voir docs/runbooks/reinstallation-nixosmac.md).
+
   disko.devices = {
     disk.main = {
       type = "disk";
