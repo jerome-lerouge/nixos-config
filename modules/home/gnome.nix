@@ -1,6 +1,29 @@
-# Réglages GNOME de l'utilisateur (dconf) : raccourcis et applications favorites.
+# Réglages GNOME de l'utilisateur (dconf) : clavier, raccourcis et applications favorites.
+{ lib, ... }:
+let
+  inherit (lib.hm.gvariant) mkTuple;
+in
 {
   dconf.settings = {
+    # Disposition du clavier de la session (distincte de celle du système,
+    # services.xserver.xkb) : sans elle, un compte neuf retombe sur l'US.
+    "org/gnome/desktop/input-sources" = {
+      sources = [
+        (mkTuple [
+          "xkb"
+          "fr+mac" # AZERTY variante Mac (disposition active par défaut)
+        ])
+        (mkTuple [
+          "xkb"
+          "fr" # AZERTY standard
+        ])
+      ];
+      xkb-options = [
+        "terminate:ctrl_alt_bksp" # Ctrl+Alt+Retour arrière : tue la session graphique
+        "lv3:ralt_switch" # Alt droite : caractères spéciaux
+      ];
+    };
+
     "org/gnome/desktop/wm/keybindings" = {
       switch-to-workspace-1 = [ "<Super>1" ];
       switch-to-workspace-2 = [ "<Super>2" ];
